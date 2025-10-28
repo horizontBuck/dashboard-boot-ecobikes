@@ -54,47 +54,65 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-xl-3 col-sm-6 col-12 d-flex">
-						<div class="dash-count bg-primary">  
+					
+					<div class="row g-3 mb-4" *ngIf="!loading">
+						<!-- 🚴 Envíos activos -->
+						<div class="col-xl-3 col-sm-6 col-12 d-flex">
+							<div class="dash-count bg-primary flex-fill shadow-sm rounded p-3 text-white">
+								<div class="dash-counts">
+								<h4 class="mb-1">
+									<span class="counters">{{ animatedActivos }}</span>
+								</h4>
+								<p class="text-white mb-0">Envíos activos</p>
+								</div>
+								<div class="dash-imgs">
+								<i class="fa fa-user"></i>
+								</div>
+							</div>
+						</div>						
+
+						<!-- ✅ Completados -->
+						<div class="col-xl-3 col-sm-6 col-12 d-flex">
+							<div class="dash-count bg-cyan-900 flex-fill shadow-sm rounded p-3 text-white">
 							<div class="dash-counts">
-								<h4 class="mb-1"><span class="counters" data-count="100"></span></h4>
-								<p class="text-white mb-0">Envíos Activos</p>
+								<h4 class="mb-1">
+									<span class="counters">{{ animatedCompletados }}</span>
+								</h4>
+								<p class="text-white mb-0">Envíos completados</p>
 							</div>
 							<div class="dash-imgs">
-								<i data-feather="user"></i>
+								<i class="fa fa-user-check"></i>
+							</div>
 							</div>
 						</div>
-					</div>
-					<div class="col-xl-3 col-sm-6 col-12 d-flex">
-						<div class="dash-count das1 bg-cyan-900">
+
+						<!-- ❌ Cancelados -->
+						<div class="col-xl-3 col-sm-6 col-12 d-flex">
+							<div class="dash-count bg-dark flex-fill shadow-sm rounded p-3 text-white">
 							<div class="dash-counts">
-								<h4 class="mb-1"><span class="counters" data-count="110"></span></h4>
-								<p class="text-white mb-0">Envíos completados </p>
-							</div>
-							<div class="dash-imgs">
-								<i data-feather="user-check"></i>
-							</div>
-						</div>
-					</div>
-					<div class="col-xl-3 col-sm-6 col-12 d-flex">
-						<div class="dash-count das2 bg-dark">
-							<div class="dash-counts">
-								<h4 class="mb-1"><span class="counters" data-count="150"></span></h4>
+								<h4 class="mb-1">
+									<span class="counters">{{ animatedCancelados }}</span>
+								</h4>
 								<p class="text-white mb-0">Envíos cancelados</p>
 							</div>
 							<div class="dash-imgs">
 								<img src="assets/img/icons/file-text-icon-01.svg" class="img-fluid" alt="icon">
 							</div>
+							</div>
 						</div>
-					</div>
-					<div class="col-xl-3 col-sm-6 col-12 d-flex">
-						<div class="dash-count das3 bg-success">
+
+						<!-- ⏳ Pendientes -->
+						<div class="col-xl-3 col-sm-6 col-12 d-flex">
+							<div class="dash-count bg-success flex-fill shadow-sm rounded p-3 text-white">
 							<div class="dash-counts">
-								<h4 class="mb-1"><span class="counters" data-count="170"></span></h4>
-								<p class="text-white mb-0">Solicitudes pendientes</p>
+								<h4 class="mb-1">
+									<span class="counters">{{ animatedPendientes }}</span>
+								</h4>
+								<p class="text-white mb-0">Asignados</p>
 							</div>
 							<div class="dash-imgs">
-								<i data-feather="file"></i>
+								<i class="fa fa-motorcycle"></i>
+							</div>
 							</div>
 						</div>
 					</div>
@@ -142,192 +160,66 @@
 				</div>
 
 				<!-- Expired Products -->
+				
 				<div class="card">
 					<div class="card-header d-flex justify-content-between align-items-center">
-						<h4 class="card-title">Envíos por estado</h4>
-						<div class="view-all-link">
-							<a href="expired-products.html" class="fs-13 fw-medium text-decoration-underline">View All</a>
-						</div>
+						<h4 class="card-title">📦 Envíos por estado</h4>
 					</div>
+
 					<div class="card-body p-0">
-						<div class="table-responsive dataview">
-							<table class="table dashboard-expired-products">
-								<thead class="thead-light">
-									<tr>
-										<th class="no-sort">
-											<label class="checkboxs">
-												<input type="checkbox" id="select-all">
-												<span class="checkmarks"></span>
-											</label>
-										</th>
-										<th>Product</th>
-										<th>SKU</th>
-										<th>Manufactured Date</th>
-										<th>Expired Date</th>
-										<th class="no-sort">Action</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="javascript:void(0);" class="avatar avatar-lg me-2">
-													<img src="assets/img/products/expire-product-01.png" alt="img">
-												</a>
-												<div>
-													<h6><a href="javascript:void(0);" class="fw-bold">Red Premium Handy</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>PT006</td>
-										<td>17 Jan 2023</td>
-										<td>29 Mar 2023</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="admin-dashboard.html#">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="javascript:void(0);" class="avatar avatar-lg me-2">
-													<img src="assets/img/products/expire-product-02.png" alt="img">
-												</a>
-												<div>
-													<h6><a href="javascript:void(0);" class="fw-bold">Iphone 14 Pro</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>PT007</td>
-										<td>22 Feb 2023</td>
-										<td>04 Apr 2023</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="admin-dashboard.html#">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="javascript:void(0);" class="avatar avatar-lg me-2">
-													<img src="assets/img/products/expire-product-03.png" alt="img">
-												</a>
-												<div>
-													<h6><a href="javascript:void(0);" class="fw-bold">Black Slim 200</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>PT008</td>
-										<td>18 Mar 2023</td>
-										<td>13 May 2023</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="admin-dashboard.html#">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="javascript:void(0);" class="avatar avatar-lg me-2">
-													<img src="assets/img/products/expire-product-04.png" alt="img">
-												</a>
-												<div>
-													<h6><a href="javascript:void(0);" class="fw-bold">Woodcraft Sandal</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>PT009</td>
-										<td>29 Mar 2023</td>
-										<td>27 May 2023</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="admin-dashboard.html#">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="javascript:void(0);" class="avatar avatar-lg me-2">
-													<img src="assets/img/products/stock-img-03.png" alt="img">
-												</a>
-												<div>
-													<h6><a href="javascript:void(0);" class="fw-bold">Apple Series 5 Watch</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>PT010</td>
-										<td>24 Mar 2023</td>
-										<td>26 May 2023</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="admin-dashboard.html#" data-bs-toggle="modal" data-bs-target="#edit-units">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-								</tbody>
-							</table>
+						<div *ngIf="loading" class="p-4 text-center">Cargando solicitudes...</div>
+
+						<div *ngIf="!loading && solicitudes.length === 0" class="p-4 text-center text-muted">
+						No hay solicitudes registradas aún.
+						</div>
+
+						<div class="table-responsive dataview" *ngIf="!loading && solicitudes.length > 0">
+						<table class="table dashboard-expired-products">
+							<thead class="thead-light">
+							<tr>
+								<th>#</th>
+								<th>Cliente</th>
+								<th>Paquete</th>
+								<th>Origen</th>
+								<th>Destino</th>
+								<th>Costo</th>
+								<th>Estado</th>
+								<th>Fecha</th>
+								<th>Comprobante</th>
+								<th>Acción</th>
+							</tr>
+							</thead>
+							<tbody>
+							<tr *ngFor="let s of solicitudes; let i = index">
+								<td>{{ i + 1 }}</td>
+								<td>{{ s.cliente }}</td>
+								<td>{{ s.paquete }}</td>
+								<td>{{ s.origen }}</td>
+								<td>{{ s.destino }}</td>
+								<td>${{ s.costo | number }}</td>
+								<td><span [class]="getEstadoColor(s.field)">{{ s.field }}</span></td>
+								<td>{{ s.fecha | date:'short' }}</td>
+								<td>
+								<a *ngIf="s.expand?.comprobante_url" [href]="getImageUrl(s)" target="_blank">
+									<img [src]="getImageUrl(s)" alt="comprobante" width="50" height="50" class="rounded shadow-sm">
+								</a>
+								</td>
+							
+								<td class="action-table-data">
+									<div class="edit-delete-action">
+										
+										<a class="p-2" (click)="deleteSolicitud(s.id)">
+											<i class="fa fa-trash"></i>
+										</a>
+									</div>
+								</td>
+							</tr>
+							</tbody>
+						</table>
 						</div>
 					</div>
 				</div>
+
 				<!-- /Expired Products -->
 
 			</div>
