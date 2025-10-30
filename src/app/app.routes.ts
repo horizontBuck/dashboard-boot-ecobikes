@@ -7,6 +7,7 @@ import { Finanzas } from './page/finanzas/finanzas';
 import { Reportes } from './page/reportes/reportes';
 import { Clientes } from './page/clientes/clientes';
 import { Notificaciones } from './page/notificaciones/notificaciones';
+import { ConfiguracionesComponent } from './page/configuraciones/configuraciones';
 
 
 export const routes: Routes = [
@@ -81,6 +82,15 @@ export const routes: Routes = [
     data: {
       description: 'Gestión de notificaciones en ecobikes-admin',
       canonical: '/notificaciones',
+    },
+  },
+  {
+    path: 'configuraciones',
+    component: ConfiguracionesComponent,
+    title: 'ecobikes-admin | Configuraciones',
+    data: {
+      description: 'Configuración del sistema en ecobikes-admin',
+      canonical: '/configuraciones',
     },
   },
 ];
